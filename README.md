@@ -18,10 +18,18 @@
 - **Multi-Language Support:** Deep AST-based analysis for Python, and lexical flow analysis for JavaScript/TypeScript.
 
 ## 📊 Performance & Benchmarks
-- **Accuracy:** 100% precision / recall / F1 on the custom benchmark suite (**141 cases: 70 vulnerable, 71 safe**, including 8 hard cases, 0 extra findings in vulnerable cases).
+- **Accuracy:** 100% precision / recall / F1 on the custom benchmark suite (**124 cases: 62 vulnerable, 62 safe**, including 8 hard cases, 0 extra findings in vulnerable cases).
 - **Methodology:** Safe cases are scored strictly (any finding counts as a false positive); results are reported as TP/FN/FP/TN overall, per rule family, and with an extra-findings count so subset scoring cannot inflate the result.
 - **Speed:** Scans 3,000 synthetic files in **4.9 seconds** with a peak memory usage of just **35 MB**.
 - **Testing:** 258 unit tests passing (including mutation testing).
+
+Benchmark screenshots:
+
+![Benchmark detection](benchmark-deteccion.jpg)
+
+![Benchmark projects](benchmark-proyectos.jpg)
+
+![Benchmark performance](benchmark-rendimiento.jpg)
 
 ## 🧾 Example Report (redacted)
 Against DataDog's intentionally vulnerable Flask RealWorld fork (77 files), NEXUS reported **20 findings: 3 Critical, 5 High, 1 Medium, 11 Low**, including two cross-file SQL injection flows traced from the HTTP route to the database call (`VALIDATED`), an authenticated path traversal, and a Docker socket mount (`CONFIRMED`). Test/documentation credential noise is automatically downgraded, and every finding ships with its confidence tier and proof.
