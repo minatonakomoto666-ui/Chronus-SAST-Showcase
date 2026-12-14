@@ -18,7 +18,7 @@
 - **Multi-Language Support:** Deep AST-based analysis for Python, and lexical flow analysis for JavaScript/TypeScript.
 
 ## 📊 Performance & Benchmarks
-- **Accuracy:** 100% precision / recall / F1 on the custom benchmark suite (**124 cases: 62 vulnerable, 62 safe**, including 8 hard cases, 0 extra findings in vulnerable cases).
+- **Accuracy:** 100% precision / recall / F1 on the custom benchmark suite (**162 cases: 78 vulnerable, 84 safe**, including 8 hard cases, 0 extra findings in vulnerable cases).
 - **Methodology:** Safe cases are scored strictly (any finding counts as a false positive); results are reported as TP/FN/FP/TN overall, per rule family, and with an extra-findings count so subset scoring cannot inflate the result.
 - **Speed:** Scans 3,000 synthetic files in **4.9 seconds** with a peak memory usage of just **35 MB**.
 - **Testing:** 258 unit tests passing (including mutation testing).
