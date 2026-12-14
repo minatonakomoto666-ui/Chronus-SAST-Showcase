@@ -23,13 +23,7 @@
 - **Speed:** Scans 3,000 synthetic files in **4.9 seconds** with a peak memory usage of just **35 MB**.
 - **Testing:** 258 unit tests passing (including mutation testing).
 
-Benchmark screenshots:
-
-![Benchmark detection](benchmark-deteccion.jpg)
-
-![Benchmark projects](benchmark-proyectos.jpg)
-
-![Benchmark performance](benchmark-rendimiento.jpg)
+Full results: [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md)
 
 ## 🧾 Example Report (redacted)
 Against DataDog's intentionally vulnerable Flask RealWorld fork (77 files), NEXUS reported **20 findings: 3 Critical, 5 High, 1 Medium, 11 Low**, including two cross-file SQL injection flows traced from the HTTP route to the database call (`VALIDATED`), an authenticated path traversal, and a Docker socket mount (`CONFIRMED`). Test/documentation credential noise is automatically downgraded, and every finding ships with its confidence tier and proof.
