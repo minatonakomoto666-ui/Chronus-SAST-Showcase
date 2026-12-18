@@ -44,11 +44,13 @@ CodeQL CLI 2.27.6, `python-security-extended` (52 queries), extractor-only datab
 - **microsoft/markitdown** @ `3ad018d`: **0 findings**, even with `--include-noise`. A clean repo stays quiet.
 - **Freqtrade** (433 files): **23 findings, 0 Critical**, 4 High `FLOW-PATH` with full traces, including the flow originally reported to the project.
 
-## 🔍 Self-Scan (honest results, 2026-12-18)
-Chronus was scanned by CodeQL, and Chronus scanned itself. Chronus did **not** scan CodeQL.
-- **CodeQL on Chronus** (`python-security-extended`, 52 queries): **1 finding** — `py/clear-text-logging-sensitive-data` on `print(report)`. False positive: it tracks `SEC-*` rule names, not secret values, and evidence passes through `redact()`.
-- **Chronus on itself:** **10 findings** — 3 `MAL-*` are its own signatures in `MAL_RULES` matching themselves (no reverse shell), and 7 `CFG-REDOS` on its own regexes (hardening at most, not a web vulnerability).
-- No overlap, and **nothing exploitable** in either scan.
+## 🔍 They Scanned Each Other (honest results, 2026-12-18)
+CodeQL scanned Chronus, Chronus scanned itself, and Chronus scanned CodeQL — with the scope stated plainly below. Static analysis only; nothing was executed.
+- **CodeQL → Chronus** (`python-security-extended`, 52 queries): **1 finding** — `py/clear-text-logging-sensitive-data` on `print(report)`. False positive: it tracks `SEC-*` rule names, not secret values, and evidence passes through `redact()`.
+- **Chronus → itself:** **10 findings** — 3 `MAL-*` are its own signatures in `MAL_RULES` matching themselves (no reverse shell), and 7 `CFG-REDOS` on its own regexes (hardening at most, not a web vulnerability).
+- **Chronus → CodeQL (local bundle scope):** scanned the local CodeQL CLI 2.27.6 bundle's Python extractor (`codeql/python`, 64 files) and Python query pack (`python-queries` 1.9.2, 1,210 files): **7 findings, 0 Critical / 0 High, nothing exploitable** — 1 Low `FLOW-PATH` from `sys.argv` in a CLI tool (downgraded by Chronus itself) and 6 `SEC-GENERIC` on the query pack's own `SECRET_KEY="constant"` documentation examples, not real secrets.
+- **Honest limit:** Chronus does not understand QL semantics, so in the query pack it only catches text/secret patterns, not query logic; and this was the local bundle, not the full `github/codeql` repository.
+- **Nothing exploitable** was found in any of the three scans.
 
 ## 🗂️ Rule Families
 - `FLOW-*` — Taint flows from user input to dangerous sinks (command execution, SQL, path traversal, XSS, SSRF, argument injection, header injection, open redirect, and more).
