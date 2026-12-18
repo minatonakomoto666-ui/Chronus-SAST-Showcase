@@ -18,11 +18,10 @@
   - `CONFIRMED`: Direct evidence proves the issue.
 - **Dependency Intelligence:** Cross-references lockfiles with OSV.dev, CISA KEV, and EPSS; optional NVD enrichment. Intel raises priority, never lowers severity.
 - **Multi-Language Support:** Deep AST-based analysis for Python, lexical flow analysis for JavaScript/TypeScript and PHP.
-- **Noise handling:** Test/docs/example directories are skipped by default, counted in the report, and recoverable with `--include-noise`. Real secrets in staging/dev/seed are never hidden by name alone.
+- **Noise handling:** Test/docs/example directories are skipped by default, counted in the report, and recoverable with `--include-noise`.
 
 ## 📊 Benchmark & Tests (verified 2026-12-17)
-- **Benchmark:** **183 cases (91 vulnerable / 92 safe, 8 hard)** — TP 91, FN 0, FP 0, TN 92. **Precision / Recall / F1: 100%**, 0 extra findings.
-- **Unit tests:** **381 tests passing**.
+- **Benchmark:** 183 cases (91 vulnerable / 92 safe, 8 hard) — 100% precision / recall / F1, 381 tests passing
 - **Methodology:** Safe cases are scored strictly (any finding counts as a false positive); results are reported as TP/FN/FP/TN overall and per rule family, so subset scoring cannot inflate the result.
 - Full results: [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md) · [CHRONUS_VS_CODEQL.md](CHRONUS_VS_CODEQL.md)
 
@@ -31,7 +30,7 @@ CodeQL CLI 2.27.6, `python-security-extended` (52 queries), extractor-only datab
 
 | Target | Chronus | CodeQL | Reading |
 |---|---|---|---|
-| **DataDog flask-realworld** @ `ba39a01` | **20 findings** (2 Critical, 4 High, 8 Medium, 6 Low) in **~0.6 s** | 6 findings in **63.3 s** | **~100× faster, overlap 6/6** — including the ReDoS that used to be CodeQL-only. Extra Chronus findings are surface CodeQL does not check: secrets, docker.sock, insecure cookies, header injection, Dockerfile/config. The known false XSS (`articles/views.py:168`) and duplicated SQLi were fixed and verified gone, with vulnerable twins still reporting. |
+| **DataDog flask-realworld** @ `ba39a01` | 20 findings in 0.87 s | 6 findings in 63.29 s | ~72× faster on this run (~72–114× across runs), overlap 6/6, 0 known noise — including the ReDoS that used to be CodeQL-only. Extra Chronus findings are surface CodeQL does not check: secrets, docker.sock, insecure cookies, header injection, Dockerfile/config. The known false XSS (`articles/views.py:168`) and duplicated SQLi were fixed and verified gone, with vulnerable twins still reporting. |
 | **Celery** @ `0e500e0` | **3 Low, 0 false positives** in **7.1 s** (310 files) | 0 findings in **252.8 s** | Tie on clean code; Chronus ~36× faster, extra infra/config surface. |
 | **PyGoat** (intentionally vulnerable) @ `2aa4cc1` | **132 findings** in **2.2 s** | 62 findings in **69.8 s** | **Serious flows tie 8/8** (command injection, eval, SQLi, deserialization, SSRF, path traversal). Chronus wins speed/surface; honest gaps: XXE and template XSS are CodeQL-only / missed. |
 | **encode/httpx** @ `e347fb5` | 4 findings (0 Critical/High) in 6.1 s | 0 findings in 76.0 s | Tie on exploitable issues in a clean library; 2 doubtful header flows are Chronus's remaining context cost. |
