@@ -44,6 +44,12 @@ CodeQL CLI 2.27.6, `python-security-extended` (52 queries), extractor-only datab
 - **microsoft/markitdown** @ `3ad018d`: **0 findings**, even with `--include-noise`. A clean repo stays quiet.
 - **Freqtrade** (433 files): **23 findings, 0 Critical**, 4 High `FLOW-PATH` with full traces, including the flow originally reported to the project.
 
+## 🔍 Self-Scan (honest results, 2026-12-18)
+Chronus was scanned by CodeQL, and Chronus scanned itself. Chronus did **not** scan CodeQL.
+- **CodeQL on Chronus** (`python-security-extended`, 52 queries): **1 finding** — `py/clear-text-logging-sensitive-data` on `print(report)`. False positive: it tracks `SEC-*` rule names, not secret values, and evidence passes through `redact()`.
+- **Chronus on itself:** **10 findings** — 3 `MAL-*` are its own signatures in `MAL_RULES` matching themselves (no reverse shell), and 7 `CFG-REDOS` on its own regexes (hardening at most, not a web vulnerability).
+- No overlap, and **nothing exploitable** in either scan.
+
 ## 🗂️ Rule Families
 - `FLOW-*` — Taint flows from user input to dangerous sinks (command execution, SQL, path traversal, XSS, SSRF, argument injection, header injection, open redirect, and more).
 - `SEC-*` — Hardcoded secrets and credentials, with entropy/value-shape checks and redaction.
