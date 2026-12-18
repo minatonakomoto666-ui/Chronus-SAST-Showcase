@@ -1,6 +1,14 @@
-# Chronus vs CodeQL — Celery & PyGoat
+# Chronus vs CodeQL — DataDog, Celery & PyGoat
 
 Static analysis only, same target, same day. CodeQL 2.27.6, `python-security-extended` (52 queries), extractor-only database. Chronus offline, no intel, no cache.
+
+## DataDog flask-realworld
+
+`DataDog/flask-realworld-example-app` @ `ba39a01`
+
+| Chronus | CodeQL | Reading |
+|---|---|---|
+| 20 findings in 0.87 s | 6 findings in 63.29 s | ~72× faster on this run (~72–114× across runs), overlap 6/6, 0 known noise |
 
 ## Celery (clean, real-world)
 
