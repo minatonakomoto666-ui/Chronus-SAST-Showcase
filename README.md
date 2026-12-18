@@ -6,7 +6,7 @@
 ![Security](https://img.shields.io/badge/Security-AppSec-red)
 ![License](https://img.shields.io/badge/License-Proprietary-lightgrey)
 
-**Chronus** is an independent Static Application Security Testing (SAST) engine written in **pure Python** (Standard Library only), built from scratch over 5 months and 3 weeks. It was designed to solve the biggest problem in static analysis: **false positives** — without silencing real findings. Every fix below was verified with a vulnerable twin that must still report.
+**Chronus** is an independent Static Application Security Testing (SAST) engine written in **pure Python** (Standard Library only), built from scratch. It was designed to solve the biggest problem in static analysis: **false positives** — without silencing real findings. Every fix below was verified with a vulnerable twin that must still report.
 
 ## 🚀 Key Features
 - **Deep Taint Analysis:** Traces data flows across files, functions, classes, and globals. Understands inheritance (MRO), dispatch tables, and lambdas.
