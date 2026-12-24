@@ -64,6 +64,14 @@ CodeQL scanned Chronus, Chronus scanned itself, and Chronus scanned CodeQL — w
 - **Home Assistant:** Flagged a Docker socket mount in a GitHub Actions workflow. Honest outcome: **false positive** — intended design for ephemeral runners. That lesson became the audited `REJECTED` verdict for auto-generated files.
 - **TradingAgents:** Dependency-update report (transitive `cross-spawn` 7.0.6 → 7.1.2) filed as an honest update notice, not a novel discovery; a contributor opened a PR closing the issue.
 
+## 🌐 Chronus DAST (newborn, 2026-12-23)
+Chronus DAST is a defensive scanner for authorized web applications. It checks for SQL injection, reflected XSS, SSRF, path traversal, exposed files, insecure cookies, and missing security headers, then reports each finding with evidence.
+
+- Vulnerable demo: SQLi and XSS detected.
+- Fixed twin: no SQLi or XSS.
+- Innocent twin: 0 findings.
+- Engine private. Authorized testing only.
+
 ## 🔒 Source Code Availability
 **The source code of Chronus is private** to protect intellectual property and to prevent misuse.
 Read-only access for security teams, recruiters, or engineers is available under a Non-Disclosure Agreement (NDA), or a compiled binary/executable can be provided for blind testing. Test and benchmark code also stay private; only results and honest write-ups are public.
